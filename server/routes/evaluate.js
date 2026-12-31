@@ -78,13 +78,13 @@ router.post('/', protect, async (req, res) => {
     const questionText = typeof question === 'object' ? question.question : question;
 
     const completion = await groq.chat.completions.create({
-      model: 'llama-3.3-70b-versatile',
+      model: process.env.GROQ_MODEL || 'openai/gpt-oss-120b',
       messages: [
         { role: 'system', content: activeSystemPrompt },
         { role: 'user',   content: buildPrompt(role, level, topic, questionText, trimmed) },
       ],
       temperature: 0.2,
-      max_tokens: 1024,
+      max_tokens: 2048,
     });
 
     const raw = completion.choices[0]?.message?.content || '';
